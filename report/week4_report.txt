@@ -1,0 +1,8 @@
+SQUAD-EQAS WEEK 4 - PRODUCTIONIZATION SUMMARY
+
+This deliverable provides a lightweight inference server and export helpers for the fine-tuned model.
+
+Summary of artifacts and steps:
+- smoke_test_question: What is the name of the poet who won the Nelson award in 2006?
+- smoke_test_selected_sentence: They have received student funding for operations in 2008–09
+- smoke_test_probability: 0.44467464089393616

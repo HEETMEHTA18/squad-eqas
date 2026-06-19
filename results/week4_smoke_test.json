@@ -1,0 +1,17 @@
+{
+  "question": "Along with some creationists, Popper believed that evolution must have what quality to its progress?",
+  "answer_sentence": "He said that evolution must, as the creationists say, work in a goal-directed way but disagreed with their view that it must necessarily be the hand of god that imposes these goals onto the stage of life",
+  "probability": 0.5298091173171997,
+  "all_sentences": [
+    "Popper had his own sophisticated views on evolution that go much beyond what the frequently-quoted passages say",
+    "In effect, Popper agreed with some of the points of both creationists and naturalists, but also disagreed with both views on crucial aspects",
+    "Popper understood the universe as a creative entity that invents new things, including life, but without the necessity of something like a god, especially not one who is pulling strings from behind the curtain",
+    "He said that evolution must, as the creationists say, work in a goal-directed way but disagreed with their view that it must necessarily be the hand of god that imposes these goals onto the stage of life"
+  ],
+  "all_scores": [
+    0.5233133435249329,
+    0.5293617844581604,
+    0.5261320471763611,
+    0.5298091173171997
+  ]
+}

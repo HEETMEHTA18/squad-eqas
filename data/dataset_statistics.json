@@ -1,0 +1,82 @@
+{
+  "train_samples": 87599,
+  "validation_samples": 10570,
+  "total_samples": 98169,
+  "avg_question_words": 10.14,
+  "min_question_words": 1,
+  "max_question_words": 40,
+  "avg_context_words": 122.64,
+  "max_context_words": 673,
+  "avg_answer_words": 3.27,
+  "max_answer_words": 43,
+  "examples_exceeding_512_tokens": 171,
+  "missing_questions": 0,
+  "missing_contexts": 0,
+  "missing_answers": 0,
+  "question_length_detail": {
+    "min": 1.0,
+    "max": 40.0,
+    "mean": 10.142865874155792,
+    "median": 10.0,
+    "std": 3.5849035061531107
+  },
+  "context_length_detail": {
+    "min": 20.0,
+    "max": 673.0,
+    "mean": 122.64371644816592,
+    "median": 112.0,
+    "std": 51.02226115559105
+  },
+  "answer_length_detail": {
+    "min": 0.0,
+    "max": 43.0,
+    "mean": 3.2677423626603104,
+    "median": 2.0,
+    "std": 3.3985684483265906
+  },
+  "baseline": {
+    "prediction": "It is a replica of the grotto at Lourdes, France where the Virgin Mary reputedly appeared to Saint Bernadette Soubirous in 1858.",
+    "score": 0.3956950685007444,
+    "sentence_count": 7,
+    "exact_match_against_sentence": 0,
+    "f1_against_sentence": 0.2727272727272727
+  },
+  "token_demo": {
+    "token_count": 176,
+    "input_ids_len": 176,
+    "attention_mask_len": 176,
+    "token_type_ids_len": 176,
+    "first_tokens": [
+      "[CLS]",
+      "to",
+      "whom",
+      "did",
+      "the",
+      "virgin",
+      "mary",
+      "allegedly",
+      "appear",
+      "in",
+      "1858",
+      "in",
+      "lou",
+      "##rdes",
+      "france",
+      "?",
+      "[SEP]",
+      "architectural",
+      "##ly",
+      ",",
+      "the",
+      "school",
+      "has",
+      "a",
+      "catholic",
+      "character",
+      ".",
+      "atop",
+      "the",
+      "main"
+    ]
+  }
+}

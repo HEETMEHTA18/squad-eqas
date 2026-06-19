@@ -1,0 +1,60 @@
+{
+  "False Positives": [
+    {
+      "question_id": "573786b51c4567190057448d",
+      "question": "How might gravity effects be observed differently according to Newton?",
+      "sentence": "In particular, Newton determined that the acceleration of the Moon around the Earth could be ascribed to the same force of gravity if the acceleration due to gravity decreased as an inverse square law.",
+      "sentence_idx": 1,
+      "label": 0,
+      "gold_answer": "at larger distances.",
+      "predicted": 1
+    },
+    {
+      "question_id": "573786b51c4567190057448d",
+      "question": "How might gravity effects be observed differently according to Newton?",
+      "sentence": "Further, Newton realized that the acceleration due to gravity is proportional to the mass of the attracting body.",
+      "sentence_idx": 2,
+      "label": 0,
+      "gold_answer": "at larger distances.",
+      "predicted": 1
+    },
+    {
+      "question_id": "56e1ddfce3433e14004231d8",
+      "question": "What is the prize offered for finding a solution to P=NP?",
+      "sentence": "The question of whether P equals NP is one of the most important open questions in theoretical computer science because of the wide implications of a solution.",
+      "sentence_idx": 0,
+      "label": 0,
+      "gold_answer": "$1,000,000",
+      "predicted": 1
+    }
+  ],
+  "False Negatives": [
+    {
+      "question_id": "56e1ddfce3433e14004231d8",
+      "question": "What is the prize offered for finding a solution to P=NP?",
+      "sentence": "There is a US$1,000,000 prize for resolving the problem.",
+      "sentence_idx": 4,
+      "label": 1,
+      "gold_answer": "$1,000,000",
+      "predicted": 0
+    },
+    {
+      "question_id": "56bf48cc3aeaaa14008c95af",
+      "question": "What color were the Bronco's uniforms in Super Bowl 50?",
+      "sentence": "As the designated home team in the annual rotation between AFC and NFC teams, the Broncos elected to wear their road white jerseys with matching white pants.",
+      "sentence_idx": 0,
+      "label": 1,
+      "gold_answer": "white",
+      "predicted": 0
+    },
+    {
+      "question_id": "56bf48cc3aeaaa14008c95af",
+      "question": "What color were the Bronco's uniforms in Super Bowl 50?",
+      "sentence": "The Broncos' decision to wear white meant the Panthers would wear their standard home uniform: black jerseys with silver pants.",
+      "sentence_idx": 5,
+      "label": 1,
+      "gold_answer": "white",
+      "predicted": 0
+    }
+  ]
+}

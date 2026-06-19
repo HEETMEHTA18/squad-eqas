@@ -1,0 +1,15 @@
+transformers
+datasets
+torch
+pandas
+matplotlib
+seaborn
+nltk
+scikit-learn
+jupyter
+streamlit
+python-docx
+nbformat
+fastapi
+uvicorn
+python-pptx

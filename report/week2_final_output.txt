@@ -1,0 +1,93 @@
+SQUAD-EQAS WEEK 2 - FINAL OUTPUT AND CONCLUSION
+
+PART 1: WHAT WAS COMPLETED
+
+1. Sentence-Selection Formulation:
+   - Extracted context candidate sentences from SQuAD.
+   - Generated positive labels (1) if a sentence contains the exact gold answer, else negative (0).
+   - Balanced the heavily imbalanced dataset (only ~20% of context sentences contain the answer).
+
+2. Feature Engineering:
+   - TF-IDF Cosine Similarity: Vocabulary overlaps with bi-gram support.
+   - Embedding Cosine Similarity: Used sentence-transformers/all-MiniLM-L6-v2 semantic embeddings.
+   - Word Overlaps: Normalized intersections of unique terms.
+   - Length Features: Absolute length differences and sentence-to-question length ratios.
+
+3. Models Trained & Evaluated:
+   - Model 1: Logistic Regression (balanced class weights).
+   - Model 2: Linear Support Vector Machine (LinearSVC, balanced class weights).
+   - Validated on a separate validation set.
+
+PART 2: CLASSICAL ML EVALUATION METRICS
+
+Logistic Regression:
+- Accuracy:  0.7900
+- Precision: 0.5270
+- Recall:    0.7856
+- F1 Score:  0.6308
+- ROC-AUC:   0.8662
+
+Linear SVC:
+- Accuracy:  0.7938
+- Precision: 0.5333
+- Recall:    0.7770
+- F1 Score:  0.6325
+- ROC-AUC:   0.8660
+
+Conclusion: Best performer based on F1 score is Linear SVC.
+
+PART 3: VISUALIZATIONS GENERATED
+
+- results/confusion_matrix_lr.png
+- results/confusion_matrix_svc.png
+- results/classical_ml_comparison.csv
+
+PART 4: ERROR ANALYSIS SUMMARY
+
+False Positives (predicted = 1, actual = 0):
+Occur when context sentences have high keyword overlap or lexical overlap but do not contain
+the exact gold answer (e.g. context discusses the topic but is not the exact response).
+
+False Negatives (predicted = 0, actual = 1):
+Occur when the sentence contains the answer but uses different vocabulary or synonyms (paraphrasing),
+making classical word-matching features unable to capture semantic matches.
+
+PART 5: VIVA READY ANSWERS (WEEK 2)
+
+Q1. Why formulate QA as sentence selection in classical ML?
+- Since classical ML models cannot easily predict arbitrary start and end tokens out-of-the-box,
+  predicting which sentence in the context contains the answer simplifies the extractive QA problem
+  into a binary classification task that classical classifiers can solve.
+
+Q2. Why is class imbalance handling important here?
+- SQuAD contexts split into 4-6 sentences, but only one sentence contains the answer. This creates a
+  large class imbalance (~80% 0s and ~20% 1s). Without class weight balancing, models would biasedly
+  predict 0 for everything to get high accuracy.
+
+Q3. How do sentence embeddings improve upon TF-IDF?
+- TF-IDF is restricted to literal vocabulary overlaps. Sentence embeddings (like all-MiniLM-L6-v2)
+  represent texts in a high-dimensional vector space where synonymy and paraphrasing are naturally
+  captured by cosine similarity, enabling semantic matching.
+
+Q4. What features proved most useful?
+- TF-IDF cosine similarity and Sentence Embedding cosine similarity are highly correlated with the target
+  since they represent semantic similarity, whereas length features act as regularization biases.
+
+Q5. Why did we use both Logistic Regression and Support Vector Classifier?
+- Logistic Regression provides probabilistic outputs and behaves linearly. Support Vector Classifier tries
+  to find a maximum margin hyperplane. Comparing these two classical baselines is the standard first
+  step to understanding linear vs margin boundaries before using large Deep Learning models.
+
+PART 6: DELIVERABLES CREATED
+
+- scripts/generate_week2_outputs.py (execution script)
+- notebooks/classical_models.ipynb (experiment notebook)
+- results/classical_ml_comparison.csv (metrics comparison)
+- results/confusion_matrix_lr.png (LR plot)
+- results/confusion_matrix_svc.png (SVC plot)
+- results/error_examples.json (misclassified cases)
+- report/week2_report.docx (viva report)
+- report/week2_final_output.txt (conclusions summary)
+
+Week 2 is successfully complete. This classical and embedding baseline acts as the final benchmark
+before implementing deep transformer fine-tuning in Week 3.

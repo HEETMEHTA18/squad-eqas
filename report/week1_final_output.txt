@@ -1,0 +1,127 @@
+SQUAD-EQAS WEEK 1 - FINAL OUTPUT AND CONCLUSION
+
+PART 1: WHAT WAS COMPLETED
+
+Environment and Project Setup
+- Created Week 1 project folder structure under Squad-EQAS.
+- Added requirements.txt with all required NLP, ML, plotting, notebook, and report libraries.
+- Added a reusable generation script for EDA, plots, notebook, baseline, and report creation.
+
+Dataset Loading
+- Loaded the official SQuAD dataset using Hugging Face datasets.
+- Train samples: 87599
+- Validation samples: 10570
+- Total samples analyzed: 98169
+
+Dataset Structure Understanding
+- Each SQuAD example contains id, title, context, question, answers.text, and answers.answer_start.
+- The context is the passage where the answer must be found.
+- The question is asked against the context.
+- The answer is an extractive span copied directly from the context.
+- answer_start is the character index where the answer begins inside the context.
+
+PART 2: EDA RESULTS
+
+Question Length Analysis
+- Average question length: 10.14 words
+- Shortest question length: 1 words
+- Longest question length: 40 words
+
+Context Length Analysis
+- Average context length: 122.64 words
+- Maximum context length: 673 words
+- Examples exceeding BERT 512-token limit: 171
+
+Answer Length Analysis
+- Average answer length: 3.27 words
+- Maximum answer length: 43 words
+- Observation: most answers are short spans, which is why extractive QA predicts start and end positions.
+
+Missing Value and Noise Analysis
+- Empty questions: 0
+- Empty contexts: 0
+- Missing answers: 0
+- SQuAD is clean compared with raw scraped data, but answer alignment and long contexts still need care.
+
+Top Frequent Words After Stopword Removal
+- many (7064), new (5041), first (4695), year (4624), city (3672), name (3441), one (3059), used (2936), beyonc (2667), type (2499), also (2366), two (2337), york (2335), people (2260), time (2199)
+
+PART 3: VISUALIZATIONS CREATED
+
+- results/question_length_plot.png
+- results/context_length_plot.png
+- results/answer_length_plot.png
+- results/top_frequent_words.png
+
+PART 4: TOKENIZATION STUDY
+
+- Tokenizer used: bert-base-uncased
+- BERT input format: [CLS] Question [SEP] Context [SEP]
+- Demo token count: 176
+- Demo input_ids length: 176
+- Demo attention_mask length: 176
+- Demo token_type_ids length: 176
+- input_ids are numerical token IDs.
+- attention_mask tells BERT which positions are real tokens.
+- token_type_ids separate the question segment from the context segment.
+
+PART 5: ANSWER SPAN UNDERSTANDING
+
+- Extractive QA does not generate a new sentence from scratch.
+- The model predicts a start token and end token inside the context.
+- The predicted token span is converted back into the final answer text.
+- Character-level answer_start from SQuAD must be mapped carefully to token positions after tokenization.
+
+PART 6: BASELINE UNDERSTANDING
+
+- Built a simple TF-IDF sentence retrieval baseline.
+- The baseline compares the question with each context sentence.
+- It selects the sentence with the highest cosine similarity.
+- Example baseline cosine similarity: 0.3957
+- This baseline is not a final QA system, but it gives intuition before transformer fine-tuning.
+
+PART 7: EVALUATION METRICS
+
+Exact Match (EM)
+- EM is 1 only when the normalized prediction exactly matches the gold answer.
+- Example: prediction 'Dhoni' vs gold 'MS Dhoni' gives EM = 0.
+
+F1 Score
+- F1 measures token overlap between prediction and gold answer.
+- It gives partial credit when the prediction is not exact but overlaps with the answer.
+
+PART 8: FILES CREATED
+
+- notebooks/eda.ipynb
+- data/dataset_analysis.csv
+- data/dataset_statistics.json
+- results/question_length_plot.png
+- results/context_length_plot.png
+- results/answer_length_plot.png
+- results/top_frequent_words.png
+- report/week1_report.docx
+- report/week1_final_output.txt
+
+PART 9: VIVA READY ANSWERS
+
+Q1. Why SQuAD?
+- SQuAD is a standard benchmark for machine reading comprehension and extractive question answering.
+
+Q2. Why tokenization?
+- Transformers process token IDs, not raw text, so text must be converted into tokens first.
+
+Q3. Why does context length matter?
+- BERT has a 512-token maximum input length, so long contexts need truncation or sliding-window chunking.
+
+Q4. Difference between EM and F1?
+- EM requires an exact normalized match, while F1 gives partial credit based on token overlap.
+
+Q5. What is extractive QA?
+- Extractive QA finds the answer directly inside the given context passage.
+
+PART 10: FINAL CONCLUSION
+
+Week 1 is complete. The SQuAD dataset was loaded, inspected, visualized, and analyzed deeply.
+The project now has a clean folder structure, EDA outputs, length analysis, missing value checks, tokenizer study, answer span explanation, baseline retrieval intuition, and report files.
+The most important learning is that a QA model receives a question and context together, converts them into BERT tokens, and learns to predict the start and end positions of the answer span inside the context.
+This foundation is ready for Week 2, where transformer preprocessing and model fine-tuning can begin.

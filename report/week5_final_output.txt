@@ -1,0 +1,23 @@
+SQUAD-EQAS WEEK 5 - MINI APPLICATION AND EVALUATION SUMMARY
+
+PART 1: COMPLETED WORK
+
+1. Streamlit Application (app/demo.py):
+   - Constructed a visual web application to interact with SQuAD contexts.
+   - Implemented real-time REST API prediction requests to the FastAPI backend.
+   - Configured robust in-app fallback inference using local PyTorch loader in case of connection failure.
+
+2. UI Visual Enhancements:
+   - Created text highlight styling using Markdown rendering to display the answer in context.
+   - Integrated confidence score cards.
+   - Added bar charts showing the confidence distribution over all sentences in the text.
+
+PART 2: LAUNCH INSTRUCTIONS
+
+To start the FastAPI backend:
+  uvicorn app.server:app --host 127.0.0.1 --port 8000 --reload
+
+To start the Streamlit client app:
+  streamlit run app/demo.py
+
+Conclusion: Week 5 mini application and frontend-backend communication successfully integrated.

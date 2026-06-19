@@ -1,0 +1,36 @@
+SQUAD-EQAS WEEK 4 - FINAL OUTPUT AND CONCLUSION
+
+PART 1: COMPLETED WORK
+
+1. REST API Setup:
+   - Implemented a FastAPI application in app/server.py.
+   - Created GET /health for monitoring device (CPU/CUDA) status.
+   - Created POST /predict for sentence-level question answering.
+
+2. Offline Inference Automation:
+   - Developed scripts/generate_week4_outputs.py to locate model weights and run smoke tests.
+   - Set up robust fallback logic to distilbert-base-uncased if local checkpoints are missing.
+
+3. Environment Standardization:
+   - Updated requirements.txt to package fastapi and uvicorn dependencies.
+
+PART 2: SMOKE TEST SUMMARY
+
+- smoke_test_question: Along with some creationists, Popper believed that evolution must have what quality to its progress?
+- smoke_test_selected_sentence: He said that evolution must, as the creationists say, work in a goal-directed way but disagreed with their view that it must necessarily be the hand of god that imposes these goals onto the stage of life
+- smoke_test_probability: 0.5298091173171997
+
+PART 3: VERIFICATION STEPS
+
+To run the smoke test and verify output generation:
+  python scripts/generate_week4_outputs.py
+
+To run the FastAPI server:
+  uvicorn app.server:app --host 0.0.0.0 --port 8000 --reload
+
+To perform a test prediction using curl:
+  curl -X POST "http://localhost:8000/predict" \
+    -H "Content-Type: application/json" \
+    -d '{"question":"Who wrote the song?","context":"Bob wrote the song. It was recorded in 1990."}'
+
+Conclusion: Week 4 tasks successfully integrated and productionized.

@@ -1,0 +1,20 @@
+SQUAD-EQAS WEEK 6 - FINAL PRESENTATION AND WRAP-UP SUMMARY
+
+PART 1: COMPLETED WORK
+
+1. Presentation Deck (report/presentation.pptx):
+   - Created a professional PowerPoint slide deck detailing project metrics, models, and architectures.
+
+2. Consolidated Project Report (report/final_report.docx):
+   - Compiled all weekly milestones (Weeks 1 to 6) into a master project report document.
+
+3. Future Recommendations & Analysis:
+   - Outlined system boundaries, naive sentence tokenizer limitations, and steps to implement BERT span-prediction.
+
+PART 2: KEY DELIVERABLES GENERATED
+  - report/week6_report.docx (viva report)
+  - report/week6_final_output.txt (plaintext summary)
+  - report/final_report.docx (aggregate master report)
+  - report/presentation.pptx (final presentation deck)
+
+Conclusion: 6-week Squad-EQAS NLP roadmap successfully completed.
