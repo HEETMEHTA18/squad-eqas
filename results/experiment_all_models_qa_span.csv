@@ -1,0 +1,14 @@
+exact_match,start_accuracy,end_accuracy,train_time_seconds,model,hparams,train_samples,val_samples,error
+0.0,0.0,0.0,35.51,distilbert-base-uncased,"{'learning_rate': 3e-05, 'per_device_train_batch_size': 8, 'per_device_eval_batch_size': 16, 'num_train_epochs': 1, 'weight_decay': 0.01, 'warmup_steps': 100, 'max_grad_norm': 1.0, 'logging_steps': 50, 'eval_strategy': 'epoch', 'save_strategy': 'no', 'report_to': 'none', 'seed': 42, 'max_seq_length': 256, 'doc_stride': 128}",117.0,55.0,
+,,,,bert-base-uncased,,,,"We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+,,,,roberta-base,,,,"We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+,,,,albert-base-v2,,,,"We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+,,,,google/electra-base-discriminator,,,,"We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+,,,,microsoft/deberta-v3-base,,,,"We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+,,,,xlnet-base-cased,,,,"We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."

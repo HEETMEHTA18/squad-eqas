@@ -1,0 +1,9 @@
+{
+  "model": "distilbert seq cls",
+  "train_samples": 11902,
+  "val_samples": 2057,
+  "accuracy": 0.8094,
+  "f1": 0.6928,
+  "roc_auc": 0.8664,
+  "time_seconds": 163.08
+}

@@ -1,0 +1,10 @@
+config,features,accuracy,f1
+all_features,tfidf+emb+word_overlap+sentence_idx+len_diff+len_ratio,0.833,0.6613
+no_tfidf,emb+word_overlap+sentence_idx+len_diff+len_ratio,0.8155,0.6365
+no_emb,tfidf+word_overlap+sentence_idx+len_diff+len_ratio,0.833,0.6613
+no_word_overlap,tfidf+emb+sentence_idx+len_diff+len_ratio,0.8265,0.6426
+only_tfidf,tfidf,0.8195,0.622
+only_emb,emb,0.7885,0.0
+only_word_overlap,word_overlap,0.8035,0.6158
+no_position,tfidf+emb+word_overlap+len_diff+len_ratio,0.833,0.6613
+no_length,tfidf+emb+word_overlap+sentence_idx,0.8285,0.6525

@@ -1,0 +1,68 @@
+{
+  "model": "distilbert-base-uncased",
+  "overall": {
+    "exact_match": 0.0,
+    "f1": 0.034328921470112995,
+    "total": 200
+  },
+  "by_question_type": {
+    "how": {
+      "exact_match": 0.0,
+      "f1": 0.0555,
+      "count": 27
+    },
+    "other": {
+      "exact_match": 0.0,
+      "f1": 0.0263,
+      "count": 43
+    },
+    "what": {
+      "exact_match": 0.0,
+      "f1": 0.038,
+      "count": 72
+    },
+    "when": {
+      "exact_match": 0.0,
+      "f1": 0.033,
+      "count": 16
+    },
+    "where": {
+      "exact_match": 0.0,
+      "f1": 0.0159,
+      "count": 12
+    },
+    "which": {
+      "exact_match": 0.0,
+      "f1": 0.0167,
+      "count": 6
+    },
+    "who": {
+      "exact_match": 0.0,
+      "f1": 0.0312,
+      "count": 22
+    },
+    "why": {
+      "exact_match": 0.0,
+      "f1": 0.0,
+      "count": 2
+    }
+  },
+  "by_context_length": {
+    "long (>150)": {
+      "exact_match": 0.0,
+      "f1": 0.0119,
+      "count": 37
+    },
+    "medium (50-150)": {
+      "exact_match": 0.0,
+      "f1": 0.0371,
+      "count": 151
+    },
+    "short (<50)": {
+      "exact_match": 0.0,
+      "f1": 0.0684,
+      "count": 12
+    }
+  },
+  "total_samples": 200
+}

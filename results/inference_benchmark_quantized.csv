@@ -1,0 +1,3 @@
+model,seq_length,avg_time_ms,throughput_per_sec,device
+distilbert-base-uncased_quantized,128,21.42,46.68,cpu_quantized
+distilbert-base-uncased_quantized,256,58.27,17.16,cpu_quantized

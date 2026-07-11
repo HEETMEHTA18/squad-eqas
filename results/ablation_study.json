@@ -1,0 +1,56 @@
+[
+  {
+    "config": "all_features",
+    "features": "tfidf+emb+word_overlap+sentence_idx+len_diff+len_ratio",
+    "accuracy": 0.833,
+    "f1": 0.6613
+  },
+  {
+    "config": "no_tfidf",
+    "features": "emb+word_overlap+sentence_idx+len_diff+len_ratio",
+    "accuracy": 0.8155,
+    "f1": 0.6365
+  },
+  {
+    "config": "no_emb",
+    "features": "tfidf+word_overlap+sentence_idx+len_diff+len_ratio",
+    "accuracy": 0.833,
+    "f1": 0.6613
+  },
+  {
+    "config": "no_word_overlap",
+    "features": "tfidf+emb+sentence_idx+len_diff+len_ratio",
+    "accuracy": 0.8265,
+    "f1": 0.6426
+  },
+  {
+    "config": "only_tfidf",
+    "features": "tfidf",
+    "accuracy": 0.8195,
+    "f1": 0.622
+  },
+  {
+    "config": "only_emb",
+    "features": "emb",
+    "accuracy": 0.7885,
+    "f1": 0.0
+  },
+  {
+    "config": "only_word_overlap",
+    "features": "word_overlap",
+    "accuracy": 0.8035,
+    "f1": 0.6158
+  },
+  {
+    "config": "no_position",
+    "features": "tfidf+emb+word_overlap+len_diff+len_ratio",
+    "accuracy": 0.833,
+    "f1": 0.6613
+  },
+  {
+    "config": "no_length",
+    "features": "tfidf+emb+word_overlap+sentence_idx",
+    "accuracy": 0.8285,
+    "f1": 0.6525
+  }
+]
