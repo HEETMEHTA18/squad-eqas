@@ -16,3 +16,17 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Model weights (download from HuggingFace, don't commit)
+models/*.safetensors
+models/*.bin
+models/*/model/
+models/*/tokenizer/
+
+# Large binary reports
+report/*.docx
+report/*.pptx
+
+# Experiment temp files
+models/temp_checkpoints/
+models/seq_*/
