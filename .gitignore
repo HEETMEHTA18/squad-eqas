@@ -22,10 +22,8 @@ models/*.safetensors
 models/*.bin
 models/*/model/
 models/*/tokenizer/
-
-# Large binary reports
-report/*.docx
-report/*.pptx
+models/qa_*/
+models/temp_checkpoints/
 
 # Experiment temp files
 models/temp_checkpoints/
