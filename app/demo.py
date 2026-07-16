@@ -19,55 +19,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 # ── Page config ──
 st.set_page_config(page_title="Squad-EQAS QA", page_icon="🤖", layout="wide")
 
-# ── Dark mode toggle ──
-if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = False
-
-def toggle_dark():
-    st.session_state.dark_mode = not st.session_state.dark_mode
-
 # ── Question history ──
 if "history" not in st.session_state:
     st.session_state.history = []
 
 # ── CSS ──
-if st.session_state.dark_mode:
-    bg, fg, card_bg, border = "#0e1117", "#fafafa", "#1e2128", "#ffc13b"
-else:
-    bg, fg, card_bg, border = "#f5f0e1", "#333333", "#ffffff", "#ffc13b"
-
-st.markdown(f"""
+st.markdown("""
 <style>
-    .stApp {{ background-color: {bg}; color: {fg}; }}
-    .block-container {{ padding-top: 1.5rem; }}
-    .card {{ background: {card_bg}; padding: 15px; border-radius: 8px; border-left: 5px solid {border}; margin: 10px 0; }}
-    .highlight {{ background-color: #ffc13b; color: black; font-weight: bold; padding: 2px 5px; border-radius: 4px; }}
-    h1, h2, h3, h4, h5, h6, p, label, .st-emotion-cache-10trblm {{ color: {fg} !important; }}
-    .st-emotion-cache-1v0mbdj {{ color: {fg} !important; }}
+    .stApp { background-color: #0e1117; color: #fafafa; }
+    .block-container { padding-top: 1.5rem; }
+    .card { background: #1e2128; padding: 15px; border-radius: 8px; border-left: 5px solid #ffc13b; margin: 10px 0; }
+    .highlight { background-color: #ffc13b; color: black; font-weight: bold; padding: 2px 5px; border-radius: 4px; }
+    h1, h2, h3, h4, h5, h6, p, label, .st-emotion-cache-10trblm { color: #fafafa !important; }
+    .st-emotion-cache-1v0mbdj { color: #fafafa !important; }
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown(f"""
-<div style="background-color:#1e3d59;padding:20px;border-radius:10px;margin-bottom:25px;display:flex;justify-content:space-between;align-items:center;">
-    <div>
-        <h1 style="color:#ffc13b;text-align:center;margin:0;">Squad-EQAS: Extractive QA System</h1>
-        <p style="color:#f5f0e1;text-align:center;font-size:16px;margin:10px 0 0 0;">
-            Multi-model QA · History · Export · SQuAD Browser · Live Monitor
-        </p>
-    </div>
-    <div style="text-align:right;">
-        <button onclick="alert('Dark mode toggled via sidebar button')" style="background:#ffc13b;color:#1e3d59;border:none;padding:8px 16px;border-radius:5px;font-weight:bold;cursor:pointer;">🌓 Toggle Theme</button>
-    </div>
+st.markdown("""
+<div style="background-color:#1e3d59;padding:20px;border-radius:10px;margin-bottom:25px;">
+    <h1 style="color:#ffc13b;text-align:center;margin:0;">Squad-EQAS: Extractive QA System</h1>
+    <p style="color:#f5f0e1;text-align:center;font-size:16px;margin:10px 0 0 0;">
+        Multi-model QA · History · Export · SQuAD Browser · Live Monitor
+    </p>
 </div>
 """, unsafe_allow_html=True)
 
 # ── Sidebar ──
 with st.sidebar:
-    st.subheader("🌓 Theme")
-    if st.button("Toggle Dark Mode", use_container_width=True):
-        toggle_dark()
-        st.rerun()
-
     st.subheader("💬 Question History")
     for i, h in enumerate(st.session_state.history[-10:]):
         with st.expander(f"Q{i+1}: {h['q'][:40]}..."):
@@ -153,18 +131,8 @@ with tab1:
                     r = requests.post(f"{API_URL}/predict", json=payload, timeout=10)
                     result = r.json()
                 else:
-                    from app.server import TOKENIZER, MODEL, DEVICE
-                    sents = [s.strip() for s in context.split('.') if s.strip()]
-                    if not sents:
-                        result = {"answer_sentence": "", "probability": 0.0, "all_sentences": [], "all_scores": []}
-                    else:
-                        enc = TOKENIZER([question] * len(sents), sents, padding=True, truncation=True, max_length=128, return_tensors="pt")
-                        enc = {k: v.to(DEVICE) for k, v in enc.items()}
-                        with torch.no_grad():
-                            logits = MODEL(**enc).logits
-                            probs = torch.nn.functional.softmax(logits, dim=-1)[:, 1].cpu().numpy()
-                        best = int(np.argmax(probs))
-                        result = {"answer_sentence": sents[best], "probability": float(probs[best]), "all_sentences": sents, "all_scores": probs.tolist()}
+                    from app.server import run_inference
+                    result = run_inference(question, context, model_key)
             except Exception as e:
                 result = None
                 st.error(str(e))
@@ -233,17 +201,29 @@ with tab2:
         run_cmp = st.button("Compare Now", type="primary", use_container_width=True)
 
     if run_cmp and ctx2.strip() and q2.strip() and models:
-        sents = [s.strip() for s in ctx2.split('.') if s.strip()]
         rows = []
         for label in models:
             with st.spinner(label):
-                time.sleep(0.2)
-                mock_prob = random.uniform(0.3, 0.95)
-                mock_best = random.randint(0, max(0, len(sents) - 1))
+                model_key = AVAILABLE_MODELS[label]
+                res = None
+                if server_online:
+                    try:
+                        payload = {"question": q2, "context": ctx2, "model": model_key}
+                        r = requests.post(f"{API_URL}/predict", json=payload, timeout=10)
+                        res = r.json()
+                    except Exception:
+                        pass
+                if res is None:
+                    try:
+                        from app.server import run_inference
+                        res = run_inference(q2, ctx2, model_key)
+                    except Exception as e:
+                        res = {"answer_sentence": f"Error: {e}", "probability": 0.0}
+                
                 rows.append({
-                    "Model": label.split("(")[0].strip(),
-                    "Answer": sents[mock_best][:60] if sents else "",
-                    "Confidence": f"{mock_prob*100:.1f}%",
+                    "Model": label,
+                    "Answer": res.get("answer_sentence", ""),
+                    "Confidence": f"{res.get('probability', 0.0)*100:.1f}%",
                 })
         st.dataframe(pd.DataFrame(rows), use_container_width=True)
 
@@ -372,4 +352,4 @@ venv/bin/python experiments/run_comprehensive.py --step 10
 5. Add `requirements.txt` for dependencies
 """)
 
-    st.caption(f"Squad-EQAS v1.0 · Running dark mode: {st.session_state.dark_mode}")
+    st.caption("Squad-EQAS v1.0")
