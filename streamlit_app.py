@@ -1,19 +1,16 @@
 """Streamlit Cloud entry point.
 
-Streamlit Cloud expects a single script; the real application lives in
-app/demo.py. Running it through runpy keeps the deployment config simple
-without duplicating the whole UI.
+The full local dashboard lives in `app/demo.py` and talks to the FastAPI
+backend. Streamlit Cloud has no localhost API and should not parse the 87 MB
+analysis CSV on every rerun, so the cloud entry point uses the lightweight,
+self-contained QA app in `deploy/hf_space/app.py`.
 
-Local development is also fine:
-    streamlit run streamlit_app.py
-or
-    streamlit run app/demo.py
+Local development can use either:
+    streamlit run streamlit_app.py   # lightweight, cloud-safe
+    streamlit run app/demo.py        # full dashboard + API integration
 """
 from pathlib import Path
 import runpy
-import sys
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
-
-runpy.run_path(str(ROOT / "app" / "demo.py"), run_name="__main__")
+runpy.run_path(str(ROOT / "deploy" / "hf_space" / "app.py"), run_name="__main__")

@@ -138,7 +138,9 @@ question, versus the legacy checkpoint's pathological behaviour).
   directories correctly and never silently serves an untrained head.
 - **Week 3 persistence:** the fine-tuned sequence classifier is saved to
   `models/seq_clf/` so Week 4 and the API can use it.
-- **Streamlit entry point:** `streamlit_app.py` delegates to `app/demo.py`.
+- **Streamlit entry point:** `streamlit_app.py` uses the lightweight,
+  cloud-safe app in `deploy/hf_space/app.py` (no localhost API, no 87 MB CSV
+  parse). The full local dashboard remains at `app/demo.py`.
 
 ## 9. Deploying the dashboard online
 
@@ -148,9 +150,15 @@ The app is Streamlit-Cloud ready:
 2. On <https://share.streamlit.io>, create an app pointing at `streamlit_app.py`
    with `runtime.txt` (Python 3.12).
 3. Ensure `requirements.txt` is present (it is).
-4. On first boot the app downloads `distilbert-base-uncased-distilled-squad`
-   if no local checkpoint is bundled, then runs fully in-process (no localhost
-   API required).
+4. On first boot the app downloads the selected QA checkpoint and runs fully
+   in-process (no localhost API required).
 
-> Deploying to *your* Streamlit Cloud workspace requires your account login; it
-> cannot be done from this environment without your credentials.
+The cloud entry point is intentionally lightweight: it does not import the
+FastAPI server or read `data/dataset_analysis.csv`. This keeps Streamlit Cloud
+memory use predictable and avoids per-rerun I/O on the 87 MB analysis file.
+
+> The existing app is at
+> <https://squadextractivequestionanswersystem.streamlit.app/>. Changing its
+> visibility or clicking **Reboot** requires the Streamlit Cloud account that
+> owns it. The repo push already triggers an automatic redeploy when the app is
+> linked to `main`.
