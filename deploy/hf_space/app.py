@@ -230,7 +230,7 @@ with tab_qa:
                     chart = pd.DataFrame(
                         {"Sentence": [f"S{i+1}" for i in range(len(result["sentences"]))], "Score": result["scores"]}
                     )
-                    st.bar_chart(chart, x="Sentence", y="Score", color="#ffc13b")
+                    st.bar_chart(chart, x="Sentence", y="Score")
                     with st.expander("Show sentences"):
                         for i, (s, score) in enumerate(zip(result["sentences"], result["scores"])):
                             st.write(f"**S{i+1}** ({score*100:.1f}%): {s}")

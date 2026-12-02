@@ -147,14 +147,19 @@ question, versus the legacy checkpoint's pathological behaviour).
 The app is Streamlit-Cloud ready:
 
 1. Push this repo to GitHub.
-2. On <https://share.streamlit.io>, create an app pointing at `streamlit_app.py`
-   with `runtime.txt` (Python 3.12).
+2. On <https://share.streamlit.io>, create an app from this repo with main file
+   `streamlit_app.py` on branch `main` (pick Python 3.12 in Advanced settings).
 3. Ensure `requirements.txt` is present (it is). That file is deliberately
    cloud-minimal (`streamlit`, `torch` CPU wheels, `transformers`, `pandas`,
    `numpy`) so the build fits Community Cloud's limits. The full weekly
    pipeline stack lives in `requirements-full.txt`.
 4. On first boot the app downloads the selected QA checkpoint and runs fully
    in-process (no localhost API required).
+5. If the app URL redirects to a Streamlit login page, open the app in your
+   Streamlit Cloud workspace, go to **Settings → Sharing**, and choose
+   **“This app is public and searchable.”** Visibility is inherited from the
+   GitHub repo, but the app-level sharing setting overrides it. Use **Reboot**
+   from the same menu to pick up the newest commit immediately.
 
 The cloud entry point is intentionally lightweight: it does not import the
 FastAPI server or read `data/dataset_analysis.csv`. This keeps Streamlit Cloud
