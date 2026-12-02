@@ -16,9 +16,9 @@ PART 1: COMPLETED WORK
 
 PART 2: SMOKE TEST SUMMARY
 
-- smoke_test_question: Along with some creationists, Popper believed that evolution must have what quality to its progress?
-- smoke_test_selected_sentence: He said that evolution must, as the creationists say, work in a goal-directed way but disagreed with their view that it must necessarily be the hand of god that imposes these goals onto the stage of life
-- smoke_test_probability: 0.5298091173171997
+- smoke_test_question: What does Luther's hymn Christ unser Herr zum jordan kam concern?
+- smoke_test_selected_sentence: Luther's 1541 hymn "Christ unser Herr zum Jordan kam" ("To Jordan came the Christ our Lord") reflects the structure and substance of his questions and answers concerning baptism in the Small Catechism
+- smoke_test_probability: 0.9930431842803955
 
 PART 3: VERIFICATION STEPS
 

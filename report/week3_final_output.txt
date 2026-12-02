@@ -17,11 +17,11 @@ PART 1: WHAT WAS COMPLETED
 
 PART 2: COMPARISON TABLE
 
-Model                                    | Accuracy | Precision | Recall   | F1       | ROC-AUC 
+Model                                    | Accuracy | Precision | Recall   | F1       | ROC-AUC
 --------------------------------------------------------------------------------------------
-Logistic Regression                      | 0.7900   | 0.5270    | 0.7856   | 0.6308   | 0.8662  
-Linear SVC                               | 0.7938   | 0.5333    | 0.7770   | 0.6325   | 0.8660  
-Fine-tuned Transformer (distilbert-base-uncased) | 0.6897   | 0.3931    | 0.5440   | 0.4564   | 0.6581  
+Logistic Regression                      | 0.7900   | 0.5270    | 0.7856   | 0.6308   | 0.8662
+Linear SVC                               | 0.7938   | 0.5333    | 0.7770   | 0.6325   | 0.8660
+Fine-tuned Transformer (distilbert-base-uncased) | 0.8544   | 0.6561    | 0.7684   | 0.7078   | 0.8894
 
 PART 3: ERROR ANALYSIS SUMMARY
 

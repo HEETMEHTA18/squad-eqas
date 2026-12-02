@@ -151,20 +151,23 @@ def tokenize_qa_span(
             end_positions.append(0)
             continue
 
-        tok_start = 0
-        tok_end = 0
-        found = False
+        tok_start = None
+        tok_end = None
         for j, (offset, sid) in enumerate(zip(offsets, sequence_ids)):
             if sid != 1:
                 continue
-            if offset[0] <= ans_start <= offset[1]:
-                tok_start = j - context_start_idx
-            if offset[0] <= ans_end <= offset[1]:
-                tok_end = j - context_start_idx
-                found = True
+            # IMPORTANT: use the ABSOLUTE token index `j`, not a context-relative
+            # offset. The model predicts positions over the full
+            # [CLS] question [SEP] context [SEP] sequence, so labels must be
+            # absolute. (A previous version used `j - context_start_idx`, which
+            # pointed the model at question tokens.)
+            if tok_start is None and offset[0] <= ans_start < offset[1]:
+                tok_start = j
+            if offset[0] < ans_end + 1 <= offset[1]:
+                tok_end = j
                 break
 
-        if found:
+        if tok_start is not None and tok_end is not None and tok_end >= tok_start:
             start_positions.append(tok_start)
             end_positions.append(tok_end)
         else:

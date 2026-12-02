@@ -1,17 +1,19 @@
 {
-  "question": "Along with some creationists, Popper believed that evolution must have what quality to its progress?",
-  "answer_sentence": "He said that evolution must, as the creationists say, work in a goal-directed way but disagreed with their view that it must necessarily be the hand of god that imposes these goals onto the stage of life",
-  "probability": 0.5298091173171997,
+  "question": "What does Luther's hymn Christ unser Herr zum jordan kam concern?",
+  "answer_sentence": "Luther's 1541 hymn \"Christ unser Herr zum Jordan kam\" (\"To Jordan came the Christ our Lord\") reflects the structure and substance of his questions and answers concerning baptism in the Small Catechism",
+  "probability": 0.9930431842803955,
   "all_sentences": [
-    "Popper had his own sophisticated views on evolution that go much beyond what the frequently-quoted passages say",
-    "In effect, Popper agreed with some of the points of both creationists and naturalists, but also disagreed with both views on crucial aspects",
-    "Popper understood the universe as a creative entity that invents new things, including life, but without the necessity of something like a god, especially not one who is pulling strings from behind the curtain",
-    "He said that evolution must, as the creationists say, work in a goal-directed way but disagreed with their view that it must necessarily be the hand of god that imposes these goals onto the stage of life"
+    "Luther's 1541 hymn \"Christ unser Herr zum Jordan kam\" (\"To Jordan came the Christ our Lord\") reflects the structure and substance of his questions and answers concerning baptism in the Small Catechism",
+    "Luther adopted a preexisting Johann Walter tune associated with a hymnic setting of Psalm 67's prayer for grace; Wolf Heintz's four-part setting of the hymn was used to introduce the Lutheran Reformation in Halle in 1541",
+    "Preachers and composers of the 18th century, including J",
+    "S",
+    "Bach, used this rich hymn as a subject for their own work, although its objective baptismal theology was displaced by more subjective hymns under the influence of late-19th-century Lutheran pietism"
   ],
   "all_scores": [
-    0.5233133435249329,
-    0.5293617844581604,
-    0.5261320471763611,
-    0.5298091173171997
+    0.9930431842803955,
+    0.1363980770111084,
+    0.040705375373363495,
+    0.03253216668963432,
+    0.04939679428935051
   ]
 }

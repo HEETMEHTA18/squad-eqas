@@ -243,6 +243,13 @@ def main() -> None:
     # 6. Train the Model
     print("Fine-tuning Transformer model...")
     trainer.train()
+
+    # Persist the fine-tuned checkpoint so the API / UI can actually serve it.
+    seq_out = MODELS_DIR / "seq_clf"
+    seq_out.mkdir(parents=True, exist_ok=True)
+    trainer.save_model(str(seq_out))
+    tokenizer.save_pretrained(str(seq_out))
+    print(f"Saved fine-tuned sequence classifier to {seq_out}")
     
     # 7. Evaluate and Predict
     print("Running evaluation on validation set...")
@@ -624,7 +631,9 @@ def create_final_txt(updated_df: pd.DataFrame, error_examples: dict, model_name:
         "Week 3 work is fully completed and ready for evaluation."
     ])
     
-    (REPORT_DIR / "week3_final_output.txt").write_text("\n".join(lines), encoding="utf-8")
+    (REPORT_DIR / "week3_final_output.txt").write_text(
+        "\n".join(line.rstrip() for line in lines), encoding="utf-8"
+    )
 
 if __name__ == "__main__":
     main()

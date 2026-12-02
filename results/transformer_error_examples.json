@@ -3,64 +3,64 @@
     {
       "question_id": "56e1ddfce3433e14004231d8",
       "question": "What is the prize offered for finding a solution to P=NP?",
-      "sentence": "The question of whether P equals NP is one of the most important open questions in theoretical computer science because of the wide implications of a solution.",
-      "sentence_idx": 0,
-      "label": 0,
-      "gold_answer": "$1,000,000",
-      "predicted": 1,
-      "probability": 0.5110636949539185
-    },
-    {
-      "question_id": "56e1ddfce3433e14004231d8",
-      "question": "What is the prize offered for finding a solution to P=NP?",
-      "sentence": "These include various types of integer programming problems in operations research, many problems in logistics, protein structure prediction in biology, and the ability to find formal proofs of pure mathematics theorems.",
-      "sentence_idx": 2,
-      "label": 0,
-      "gold_answer": "$1,000,000",
-      "predicted": 1,
-      "probability": 0.5096977949142456
-    },
-    {
-      "question_id": "56e1ddfce3433e14004231d8",
-      "question": "What is the prize offered for finding a solution to P=NP?",
       "sentence": "The P versus NP problem is one of the Millennium Prize Problems proposed by the Clay Mathematics Institute.",
       "sentence_idx": 3,
       "label": 0,
       "gold_answer": "$1,000,000",
       "predicted": 1,
-      "probability": 0.514976441860199
+      "probability": 0.9823017120361328
+    },
+    {
+      "question_id": "56bf48cc3aeaaa14008c95af",
+      "question": "What color were the Bronco's uniforms in Super Bowl 50?",
+      "sentence": "In their only other Super Bowl win in Super Bowl XXXII, Denver wore blue jerseys, which was their primary color at the time.",
+      "sentence_idx": 2,
+      "label": 0,
+      "gold_answer": "white",
+      "predicted": 1,
+      "probability": 0.8976628184318542
+    },
+    {
+      "question_id": "5725c337271a42140099d164",
+      "question": "What are the little tentacles that cydippids have called?",
+      "sentence": "The phylum has a wide range of body forms, including the flattened, deep-sea platyctenids, in which the adults of most species lack combs, and the coastal beroids, which lack tentacles and prey on other ctenophores by using huge mouths armed with groups of large, stiffened cilia that act as teeth.",
+      "sentence_idx": 4,
+      "label": 0,
+      "gold_answer": "tentilla",
+      "predicted": 1,
+      "probability": 0.9212304353713989
     }
   ],
   "False Negatives": [
     {
-      "question_id": "573786b51c4567190057448d",
-      "question": "How might gravity effects be observed differently according to Newton?",
-      "sentence": "Newton came to realize that the effects of gravity might be observed in different ways at larger distances.",
+      "question_id": "56bf48cc3aeaaa14008c95af",
+      "question": "What color were the Bronco's uniforms in Super Bowl 50?",
+      "sentence": "As the designated home team in the annual rotation between AFC and NFC teams, the Broncos elected to wear their road white jerseys with matching white pants.",
       "sentence_idx": 0,
       "label": 1,
-      "gold_answer": "at larger distances.",
+      "gold_answer": "white",
       "predicted": 0,
-      "probability": 0.45981359481811523
+      "probability": 0.06493723392486572
     },
     {
-      "question_id": "56e1ddfce3433e14004231d8",
-      "question": "What is the prize offered for finding a solution to P=NP?",
-      "sentence": "There is a US$1,000,000 prize for resolving the problem.",
-      "sentence_idx": 4,
+      "question_id": "56bf48cc3aeaaa14008c95af",
+      "question": "What color were the Bronco's uniforms in Super Bowl 50?",
+      "sentence": "The Broncos' decision to wear white meant the Panthers would wear their standard home uniform: black jerseys with silver pants.",
+      "sentence_idx": 5,
       "label": 1,
-      "gold_answer": "$1,000,000",
+      "gold_answer": "white",
       "predicted": 0,
-      "probability": 0.4852711260318756
+      "probability": 0.44030654430389404
     },
     {
-      "question_id": "56f827caa6d7ea1400e1743a",
-      "question": "When was the Edict of Worms presented?",
-      "sentence": "The Emperor presented the final draft of the Edict of Worms on 25 May 1521, declaring Luther an outlaw, banning his literature, and requiring his arrest: \"We want him to be apprehended and punished as a notorious heretic.\" It also made it a crime for anyone in Germany to give Luther food or shelter.",
+      "question_id": "57273a465951b619008f86ff",
+      "question": "What is the process of constructing a building or infrastructure?",
+      "sentence": "Construction differs from manufacturing in that manufacturing typically involves mass production of similar items without a designated purchaser, while construction typically takes place on location for a known client.",
       "sentence_idx": 1,
       "label": 1,
-      "gold_answer": "25 May 1521",
+      "gold_answer": "Construction",
       "predicted": 0,
-      "probability": 0.4847680330276489
+      "probability": 0.35995376110076904
     }
   ]
 }

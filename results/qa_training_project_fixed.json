@@ -1,0 +1,25 @@
+{
+  "exact_match": 0.019672131165862083,
+  "start_accuracy": 0.07868852466344833,
+  "end_accuracy": 0.1147540956735611,
+  "train_time_seconds": 21.69,
+  "model": "distilbert-base-uncased",
+  "hparams": {
+    "learning_rate": 3e-05,
+    "per_device_train_batch_size": 16,
+    "per_device_eval_batch_size": 32,
+    "num_train_epochs": 2.0,
+    "weight_decay": 0.01,
+    "warmup_steps": 100,
+    "max_grad_norm": 1.0,
+    "logging_steps": 50,
+    "eval_strategy": "epoch",
+    "save_strategy": "no",
+    "report_to": "none",
+    "seed": 42,
+    "max_seq_length": 384,
+    "doc_stride": 128
+  },
+  "train_samples": 1013,
+  "val_samples": 305
+}

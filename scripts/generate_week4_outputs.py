@@ -202,8 +202,10 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Using device: {device}")
 
-    # Look for a fine-tuned model directory
-    candidate = MODELS_DIR / "fine_tuned"
+    # Look for a fine-tuned model directory (Week 3 now saves to models/seq_clf)
+    candidate = MODELS_DIR / "seq_clf"
+    if not (candidate / "config.json").exists() and not (candidate / "model" / "config.json").exists():
+        candidate = MODELS_DIR / "fine_tuned"
     if not candidate.exists():
         candidate = MODELS_DIR / "temp_checkpoints"
 

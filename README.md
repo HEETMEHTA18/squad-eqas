@@ -1,57 +1,156 @@
-# Squad-EQAS Week 1
+# Squad-EQAS — Extractive Question Answering System
 
-Week 1 deliverable for an extractive question answering system using the SQuAD dataset.
+An end-to-end extractive QA system built on the **Stanford Question Answering
+Dataset (SQuAD)**. Given a question and a context passage, it returns the answer
+as a span copied from the context, and serves it through a FastAPI backend and a
+Streamlit dashboard.
 
-## Goal
+> **Status:** Weeks 1–6 run end-to-end. The API answers with a known-good
+> SQuAD-tuned DistilBERT model (`models/qa_reference_distilbert_squad`) while the
+> project's own QA-span trainer is validated with a corrected label mapping.
 
-Understand SQuAD, inspect the dataset deeply, study BERT tokenization, learn answer span mapping, and prepare a clean baseline pipeline before transformer fine-tuning.
+---
 
-## Folder Structure
+## 1. What it does
+
+| Layer | Technology |
+|---|---|
+| EDA | pandas, matplotlib, seaborn, NLTK |
+| Classical baseline | TF-IDF + MiniLM embeddings → Logistic Regression / Linear SVC |
+| Transformer | `distilbert-base-uncased` sequence classifier (weighted CE) |
+| Span QA | `distilbert` QA head (start/end logits) |
+| Backend | FastAPI + Uvicorn (`/health`, `/predict`) |
+| Frontend | Streamlit (QA, compare, SQuAD browser, monitor, settings) |
+| Experiments | `experiments/` (model zoo, sweep, k-fold, generative, RAG, ablation, benchmark, ensemble, eval) |
+
+## 2. Quick start
+
+```bash
+bash setup.sh                 # create .venv, install deps, export QA model
+bash scripts/run_all_weeks.sh # run Week 1 -> Week 6 (logs/hour)
+bash scripts/start_services.sh# start API (:8000) + Streamlit (:8501)
+```
+
+Then open:
+
+- **Dashboard:** http://localhost:8501
+- **API docs:** http://127.0.0.1:8000/docs
+
+Stop everything with `bash scripts/stop_services.sh`.
+
+### Make targets
+
+```bash
+make setup      # environment
+make weeks      # all weekly pipelines
+make services   # API + UI
+make stop
+make eval       # SQuAD evaluation report
+```
+
+## 3. Project layout
 
 ```text
 Squad-EQAS/
-├── app/
-├── data/
-├── models/
-├── notebooks/
-│   └── eda.ipynb
-├── report/
-│   ├── week1_report.docx
-│   └── week1_final_output.txt
-├── results/
-│   ├── answer_length_plot.png
-│   ├── context_length_plot.png
-│   ├── question_length_plot.png
-│   └── top_frequent_words.png
-├── requirements.txt
-└── scripts/
-    └── generate_week1_outputs.py
+├── app/                 server.py (FastAPI), demo.py (Streamlit)
+├── data/                dataset_analysis.csv, dataset_statistics.json
+├── models/              trained / exported checkpoints
+├── experiments/         comprehensive experiment framework
+├── notebooks/           weekly notebooks
+├── report/              weekly + final DOCX/PPTX reports
+├── results/             metrics CSV/JSON and plots
+├── scripts/             week generators, runners, exporters
+├── tests/               evaluate_qa.py (reproducible evaluation)
+├── streamlit_app.py     Streamlit Cloud entry point
+└── setup.sh, Makefile, requirements.txt
 ```
 
-## Setup
+## 4. Weekly roadmap
+
+| Week | Deliverable | Entry point |
+|---|---|---|
+| 1 | SQuAD EDA, tokenization study, TF-IDF baseline | `scripts/generate_week1_outputs.py` |
+| 2 | Classical sentence selection (LR / LinearSVC) | `scripts/generate_week2_outputs.py` |
+| 3 | DistilBERT sequence-classifier fine-tune | `scripts/generate_week3_outputs.py` |
+| 4 | FastAPI inference API + smoke test | `scripts/generate_week4_outputs.py` |
+| 5 | Streamlit dashboard | `app/demo.py` |
+| 6 | Final report + slide deck | `scripts/generate_week6_outputs.py` |
+
+Run them all (in order, with logs) via `scripts/run_all_weeks.sh`.
+
+## 5. API
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
+curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Who won Super Bowl 50?",
+       "context":"The Denver Broncos defeated the Carolina Panthers 24-10.",
+       "model":"distilbert-base-uncased-qa"}'
 ```
 
-## Generate Outputs
+Response includes the exact `answer` span, the containing `answer_sentence`,
+a `probability`, and per-sentence `all_scores` for visualisation.
+
+## 6. Training your own QA model
+
+The QA-span trainer is now label-correct. To fine-tune your own extractive QA
+checkpoint:
 
 ```bash
-python scripts/generate_week1_outputs.py
+# quick sanity run (~1-2 min on GPU)
+.venv/bin/python scripts/train_qa_fixed.py --train-size 500 --val-size 200 --epochs 1
+
+# larger checkpoint (saved to models/qa_project_fixed/)
+.venv/bin/python scripts/train_qa_fixed.py --train-size 5000 --val-size 1000 --epochs 2
 ```
 
-The script loads SQuAD, computes EDA statistics, creates visualizations, builds a simple TF-IDF sentence retrieval baseline, writes a DOCX report, and creates the final TXT summary.
+The checkpoint is written to `models/qa_<output-tag>/` (`model/` + `tokenizer/`),
+which is the layout `tests/evaluate_qa.py` and the API understand. To serve it
+first, add that directory to `QA_LOCAL_DIRS` in `app/server.py`.
 
-## Week 1 Outputs
+## 7. Evaluation
 
-- `notebooks/eda.ipynb`
-- `data/dataset_analysis.csv`
-- `results/question_length_plot.png`
-- `results/context_length_plot.png`
-- `results/answer_length_plot.png`
-- `results/top_frequent_words.png`
-- `report/week1_report.docx`
-- `report/week1_final_output.txt`
+```bash
+.venv/bin/python tests/evaluate_qa.py --n-samples 200 --reference
+```
 
+This reports EM / F1 for the project checkpoint and for a reference
+SQuAD-tuned model on the same samples, plus a hand-crafted capability battery.
+Latest measured numbers:
+
+| Model | EM | F1 |
+|---|---|---|
+| Reference `distilbert-base-uncased-distilled-squad` (served by default) | 0.625 | 0.802 |
+| Corrected project QA checkpoint (`models/qa_project_fixed_large`) | 0.420 | 0.586 |
+| Legacy project QA checkpoint (pre-fix) | 0.005 | 0.050 |
+
+The corrected checkpoint was trained with only 5k examples for 3 epochs; the
+reference model is still served first because it scores higher. The important
+result is that predictions now land in the **context** segment (0/200 inside the
+question, versus the legacy checkpoint's pathological behaviour).
+
+## 8. Notes on correctness fixes
+
+- **QA span labels:** `experiments/data_utils.py::tokenize_qa_span` previously
+  stored *context-relative* token indices, training the model to point at the
+  question. Labels are now absolute token positions.
+- **Server model resolution:** the API now resolves local checkpoint
+  directories correctly and never silently serves an untrained head.
+- **Week 3 persistence:** the fine-tuned sequence classifier is saved to
+  `models/seq_clf/` so Week 4 and the API can use it.
+- **Streamlit entry point:** `streamlit_app.py` delegates to `app/demo.py`.
+
+## 9. Deploying the dashboard online
+
+The app is Streamlit-Cloud ready:
+
+1. Push this repo to GitHub.
+2. On <https://share.streamlit.io>, create an app pointing at `streamlit_app.py`
+   with `runtime.txt` (Python 3.12).
+3. Ensure `requirements.txt` is present (it is).
+4. On first boot the app downloads `distilbert-base-uncased-distilled-squad`
+   if no local checkpoint is bundled, then runs fully in-process (no localhost
+   API required).
+
+> Deploying to *your* Streamlit Cloud workspace requires your account login; it
+> cannot be done from this environment without your credentials.

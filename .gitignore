@@ -20,11 +20,20 @@ Thumbs.db
 # Model weights (download from HuggingFace, don't commit)
 models/*.safetensors
 models/*.bin
+models/*/*.safetensors
+models/*/*.bin
 models/*/model/
 models/*/tokenizer/
 models/qa_*/
+models/seq_clf/
 models/temp_checkpoints/
 
 # Experiment temp files
 models/temp_checkpoints/
 models/seq_*/
+
+# Local runtime artifacts
+logs/
+data/*.backup.csv
+data/*.backup.json
+.streamlit/secrets.toml

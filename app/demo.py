@@ -75,10 +75,10 @@ with st.sidebar:
 
 # ── Models ──
 AVAILABLE_MODELS = {
-    "Sequence Classifier (distilbert)": "distilbert-base-uncased",
     "QA Span (distilbert)": "distilbert-base-uncased-qa",
     "QA Span (bert-base)": "bert-base-uncased",
     "QA Span (roberta-base)": "roberta-base",
+    "Sequence Classifier (distilbert)": "distilbert-base-uncased",
 }
 
 API_URL = "http://127.0.0.1:8000"
@@ -140,7 +140,8 @@ with tab1:
             elapsed = time.time() - start_t
 
             if result:
-                ans = result.get("answer_sentence", "")
+                # Prefer the exact extracted span; fall back to the sentence.
+                ans = result.get("answer") or result.get("answer_sentence", "")
                 prob = result.get("probability", 0)
                 scores = result.get("all_scores", [])
                 sents = result.get("all_sentences", [])
@@ -222,7 +223,7 @@ with tab2:
                 
                 rows.append({
                     "Model": label,
-                    "Answer": res.get("answer_sentence", ""),
+                    "Answer": res.get("answer") or res.get("answer_sentence", ""),
                     "Confidence": f"{res.get('probability', 0.0)*100:.1f}%",
                 })
         st.dataframe(pd.DataFrame(rows), use_container_width=True)
